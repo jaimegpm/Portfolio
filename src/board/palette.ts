@@ -2,7 +2,7 @@ import type { Theme } from '@/theme/theme'
 
 import type { Ink } from './piece'
 
-interface Palette {
+export interface Palette {
   inks: Record<Ink, string>
   blend: GlobalCompositeOperation
 }

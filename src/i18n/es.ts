@@ -93,6 +93,7 @@ export const es: Dictionary = {
     demo: 'Demostración de ReshadeDBD',
     tryIt: 'Prueba a escribir',
   },
+  moreProjects: 'Más proyectos',
   privateProjects: {
     title: 'Privado',
     items: [
@@ -110,20 +111,6 @@ export const es: Dictionary = {
       },
     ],
     note: 'De estos tres no cuento más.',
-  },
-  otherProjects: {
-    title: 'Otros proyectos',
-    items: [
-      { title: 'THELABARBER', text: 'Web y reservas para una barbería. Next.js y Supabase.' },
-      { title: 'EclipseOptimizer', text: 'Ajusta Windows para jugar y deshace cada cambio. C++.' },
-      { title: 'EclipseBackup', text: 'Copias cifradas de mis proyectos y ajustes. C# y .NET.' },
-      { title: 'EclipseCord', text: 'Discord nativo para Windows. C++ y Qt.' },
-      {
-        title: 'bus-tool',
-        text: 'Reparte el oro entre jugadores de Lost Ark. React.',
-        url: 'https://jaimegpm.github.io/bus-tool/',
-      },
-    ],
   },
   contact: { title: 'Hablamos', text: 'Si tienes algo que construir, escríbeme.' },
 }

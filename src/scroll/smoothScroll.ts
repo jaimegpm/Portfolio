@@ -4,8 +4,10 @@ import { onFrame } from './frameLoop'
 
 let lenis: Lenis | null = null
 
-// Smooths the wheel and the keyboard. Touch keeps the scroll of the device.
+// Smooths the wheel and the keyboard. Touch screens keep their own scroll, with nothing listening to the finger.
 export function startSmoothScroll() {
+  if (window.matchMedia('(pointer: coarse)').matches) return () => {}
+
   const instance = new Lenis({ smoothKeyboard: true, respectReducedMotion: false })
   const stop = onFrame(() => instance.raf(performance.now()))
   lenis = instance

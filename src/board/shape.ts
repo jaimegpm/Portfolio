@@ -54,7 +54,6 @@ export interface Shape {
 
 export function addShape(ctx: CanvasRenderingContext2D, shape: Shape) {
   const { x, y, width, height, corners, rotation, thickness } = shape
-  if (width < 0.4 || height < 0.4) return
 
   ctx.save()
   ctx.translate(x, y)

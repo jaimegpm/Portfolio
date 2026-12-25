@@ -1,8 +1,9 @@
 import { smoothstep } from '@/lib/math'
 
-import type { Ink } from './piece'
+import type { Palette } from './palette'
 import { INK_ANGLE, type Scene } from './pieces'
 import { INKS } from './plates'
+import type { Surface } from './surface'
 import type { TitleSlot } from './titles'
 
 const FONT = '"League Spartan"'
@@ -11,6 +12,7 @@ const LEADING = 0.84
 const CAP_HEIGHT = 0.72
 const REST = 1.3
 const SPREAD = 0.13
+const LOWEST = 0.05
 
 let isReady = false
 void document.fonts.load(`900 1rem ${FONT}`).finally(() => {
@@ -49,14 +51,16 @@ function fitTitle(ctx: CanvasRenderingContext2D, title: TitleSlot) {
 }
 
 // Titles are three prints of the same word. They only separate near the edges of the screen.
-export function drawTitle(title: TitleSlot, colors: Record<Ink, string>, scene: Scene, shake: number) {
-  const { ctx, width, height, time, intro } = scene
+export function drawTitle(
+  surface: Surface,
+  title: TitleSlot,
+  { inks, blend }: Palette,
+  { scrollTop, width, height, time, intro, isTall }: Scene,
+  shake: number,
+) {
   const { box, rows, isFirst } = title
-  const top = box.top - window.scrollY
-  if (box.width === 0 || top + box.height < -120 || top > height + 120) return
-
-  const size = fitTitle(ctx, title)
-  const position = (top + box.height / 2) / height
+  const middle = box.top + box.height / 2
+  const position = (middle - scrollTop) / height
   const loose = Math.max(
     smoothstep(0.72, 1.06, position),
     smoothstep(0.03, -0.16, position),
@@ -64,19 +68,25 @@ export function drawTitle(title: TitleSlot, colors: Record<Ink, string>, scene: 
     shake,
   )
   const distance = REST + loose * Math.min(width, height) * SPREAD
+  const reach = box.height * 0.75 + distance
+  if (box.width === 0 || !surface.shows(middle - reach, middle + reach)) return
+
+  const ctx = surface.paint(blend)
+  const size = fitTitle(ctx, title)
   const left = box.left - size * 0.035
-  const baseline = top + (box.height - size * (rows.length * LEADING + 0.02)) / 2 + size * CAP_HEIGHT
+  const baseline = middle - (size * (rows.length * LEADING + 0.02)) / 2 + size * CAP_HEIGHT
+
+  // On a tall screen the text is right below, so no ink comes down on it.
+  const lowest = isTall ? size * LOWEST : distance
 
   setFont(ctx, size)
   for (const ink of INKS) {
     const angle = INK_ANGLE[ink] + 0.5 + time * 0.25 * (1 - loose)
-    ctx.fillStyle = colors[ink]
+    const x = left + Math.cos(angle) * distance
+    const y = baseline + Math.min(lowest, Math.sin(angle) * distance)
+    ctx.fillStyle = inks[ink]
     rows.forEach((row, index) => {
-      ctx.fillText(
-        row,
-        left + Math.cos(angle) * distance,
-        baseline + index * size * LEADING + Math.sin(angle) * distance,
-      )
+      ctx.fillText(row, x, y + index * size * LEADING)
     })
   }
 }

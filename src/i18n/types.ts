@@ -27,7 +27,7 @@ export interface Dictionary {
     demo: string
     tryIt: string
   }
+  moreProjects: string
   privateProjects: { title: string; items: Entry[]; note: string }
-  otherProjects: { title: string; items: (Entry & { url?: string })[] }
   contact: { title: string; text: string }
 }

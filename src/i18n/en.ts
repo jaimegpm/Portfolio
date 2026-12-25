@@ -93,6 +93,7 @@ export const en: Dictionary = {
     demo: 'ReshadeDBD demo',
     tryIt: 'Try typing',
   },
+  moreProjects: 'More projects',
   privateProjects: {
     title: 'Private',
     items: [
@@ -107,20 +108,6 @@ export const en: Dictionary = {
       },
     ],
     note: 'That is all I will say about these three.',
-  },
-  otherProjects: {
-    title: 'Other projects',
-    items: [
-      { title: 'THELABARBER', text: 'Website and bookings for a barbershop. Next.js and Supabase.' },
-      { title: 'EclipseOptimizer', text: 'Tunes Windows for gaming and can undo every change. C++.' },
-      { title: 'EclipseBackup', text: 'Encrypted backups of my projects and settings. C# and .NET.' },
-      { title: 'EclipseCord', text: 'A native Discord for Windows. C++ and Qt.' },
-      {
-        title: 'bus-tool',
-        text: 'Splits the gold between Lost Ark players. React.',
-        url: 'https://jaimegpm.github.io/bus-tool/',
-      },
-    ],
   },
   contact: { title: "Let's talk", text: 'If you have something to build, write to me.' },
 }

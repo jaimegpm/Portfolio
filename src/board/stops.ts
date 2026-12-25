@@ -1,8 +1,9 @@
 import { trackBox, untrackBox } from '@/scroll/layout'
 
 import type { Plates } from './plates'
+import type { Surface } from './surface'
 
-// Where the 100 by 100 board of a drawing sits on the screen.
+// Where the 100 by 100 board of a drawing sits on the page.
 export interface Frame {
   x: number
   y: number
@@ -14,6 +15,8 @@ export interface Stop {
   center: () => number
   frame: () => Frame
   plates: () => Plates
+  // A drawing that does not move with the page brings its own canvas.
+  surface?: Surface
 }
 
 const stops = new Set<Stop>()
@@ -29,7 +32,7 @@ export function addDrawing(element: Element, plates: Plates) {
   const box = trackBox(element)
   const remove = addStop({
     center: () => box.top + box.height / 2,
-    frame: () => ({ x: box.left, y: box.top - window.scrollY, scale: box.width / 100 }),
+    frame: () => ({ x: box.left, y: box.top, scale: box.width / 100 }),
     plates: () => plates,
   })
   return () => {

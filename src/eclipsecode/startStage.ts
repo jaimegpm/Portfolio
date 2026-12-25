@@ -1,5 +1,6 @@
 import { toPlates, type Plates } from '@/board/plates'
 import { addStop } from '@/board/stops'
+import { Surface } from '@/board/surface'
 import type { Lang } from '@/i18n/types'
 import { clamp, smoothstep } from '@/lib/math'
 import { onFrame } from '@/scroll/frameLoop'
@@ -14,12 +15,13 @@ import { layoutStage, type StageLayout } from './stageLayout'
 
 const MAX_DENSITY = 2.5
 const IDLE_REFRESH = 0.1
-const SCREEN = { x: 0, y: 0, scale: 1 }
+const PAGE = { x: 0, y: 0, scale: 1 }
 
 export interface StageElements {
   section: HTMLElement
   stage: HTMLElement
   canvas: HTMLCanvasElement
+  agents: HTMLCanvasElement
   steps: HTMLElement
 }
 
@@ -37,18 +39,20 @@ function focusedPane(position: number) {
 }
 
 // Moves the EclipseCode window with the scroll while its section stays on screen.
-export function startStage({ section, stage, canvas, steps }: StageElements, lang: Lang) {
+export function startStage({ section, stage, canvas, agents, steps }: StageElements, lang: Lang) {
   const ctx = canvas.getContext('2d')
   if (!ctx) return () => {}
 
   const pen = new Pen(ctx)
   const playback = new Playback()
+  const surface = new Surface(agents)
   const box = trackBox(section)
   const items = [...steps.children] as HTMLElement[]
   const frame = canvas.parentElement!
   let layout: StageLayout
   let density = 1
   let position = 0
+  let shownPosition = -1
   let time = 0
   let idle = 0
   let painted = ''
@@ -68,13 +72,15 @@ export function startStage({ section, stage, canvas, steps }: StageElements, lan
       top: `${layout.steps.top}px`,
       width: `${layout.steps.width}px`,
     })
+    surface.resize()
     painted = ''
   }
 
   const travel = () => Math.max(1, box.height - stage.clientHeight)
-  const stageTop = () => box.top + clamp(window.scrollY - box.top, 0, travel()) - window.scrollY
 
   const moveSteps = () => {
+    if (position === shownPosition) return
+    shownPosition = position
     items.forEach((item, index) => {
       const shown = 1 - smoothstep(0.16, 0.46, Math.abs(position - index))
       item.style.opacity = String(shown)
@@ -112,9 +118,14 @@ export function startStage({ section, stage, canvas, steps }: StageElements, lan
 
   const update = (now: number, delta: number) => {
     time = now
-    const top = box.top - window.scrollY
-    if (top > window.innerHeight * 1.1 || top + box.height < 0) return
-    position = toPosition(clamp(-top / travel()))
+    const { scrollY, innerHeight } = window
+    const travelled = clamp(scrollY - box.top, 0, travel())
+    surface.top = box.top + travelled
+    position = toPosition(travelled / travel())
+
+    // The first picture takes the longest, so it is ready before anyone gets here.
+    const isNear = box.top < scrollY + innerHeight * 1.1 && box.top + box.height > scrollY
+    if (!isNear && painted) return
     playback.update(position, delta)
     moveSteps()
     paint(delta)
@@ -123,7 +134,7 @@ export function startStage({ section, stage, canvas, steps }: StageElements, lan
   const scene = () => {
     if (plates?.time === time) return plates.value
     const { rect } = frameWindow(layout, position)
-    const pieces = agentsScene({ ...rect, y: rect.y + stageTop() }, position, time, layout.isTall)
+    const pieces = agentsScene({ ...rect, y: rect.y + surface.top }, position, time, layout.isTall)
     plates = { time, value: toPlates(pieces) }
     return plates.value
   }
@@ -135,8 +146,9 @@ export function startStage({ section, stage, canvas, steps }: StageElements, lan
   const removeStops = [0, 1].map((end) =>
     addStop({
       center: () => box.top + stage.clientHeight / 2 + end * travel(),
-      frame: () => SCREEN,
+      frame: () => PAGE,
       plates: scene,
+      surface,
     }),
   )
 

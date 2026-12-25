@@ -10,12 +10,19 @@ export function EclipseCode() {
   const section = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
+  const agents = useRef<HTMLCanvasElement>(null)
   const steps = useRef<HTMLOListElement>(null)
 
   useEffect(
     () =>
       startStage(
-        { section: section.current!, stage: stage.current!, canvas: canvas.current!, steps: steps.current! },
+        {
+          section: section.current!,
+          stage: stage.current!,
+          canvas: canvas.current!,
+          agents: agents.current!,
+          steps: steps.current!,
+        },
         lang,
       ),
     [lang],
@@ -31,6 +38,7 @@ export function EclipseCode() {
       </section>
       <section ref={section} data-stops={t.eclipseCode.steps.length} className="h-[460svh] px-gutter">
         <div ref={stage} className="sticky top-0 -mx-gutter h-svh overflow-clip">
+          <canvas ref={agents} aria-hidden="true" className="absolute inset-0 -z-10 size-full" />
           <div className="app-window">
             <canvas ref={canvas} role="img" aria-label={t.eclipseCode.text} />
           </div>

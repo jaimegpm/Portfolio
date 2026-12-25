@@ -84,12 +84,27 @@ test('finds a map and applies its preset', async ({ page }) => {
   await expect(demo.getByText("Léry's Memorial Institute → Lerys_v2")).toBeVisible()
 })
 
-test('unfolds the other projects', async ({ page }) => {
+test('shows every project without opening anything', async ({ page }) => {
   await page.goto('./')
-  const button = page.getByRole('button', { name: 'Otros proyectos' })
-  await button.click()
-  await expect(button).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByRole('heading', { name: 'THELABARBER' })).toBeVisible()
+  for (const name of ['THELABARBER', 'EclipseOptimizer', 'EclipseBackup', 'EclipseCord', 'bus-tool']) {
+    await expect(page.getByRole('heading', { name })).toBeVisible()
+  }
+})
+
+test('moves the titles and the text as one', async ({ page }) => {
+  await page.goto('./')
+  await page.waitForTimeout(2500)
+  const title = (await page.getByRole('heading', { level: 1 }).boundingBox())!
+  const photograph = (scrolled: number) => page.screenshot({ clip: { ...title, y: title.y - scrolled } })
+
+  // With the animation stopped, only the browser can move what is painted.
+  await page.evaluate(() => {
+    window.requestAnimationFrame = () => 0
+  })
+  const before = await photograph(0)
+  await page.evaluate(() => window.scrollTo(0, 90))
+  expect(await scrollTop(page)).toBe(90)
+  expect((await photograph(90)).equals(before)).toBe(true)
 })
 
 test('shares a link preview with its own address and size', async ({ page, request }) => {
@@ -108,8 +123,6 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test(`has no accessibility problems in ${colorScheme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme })
     await page.goto('./')
-    await page.getByRole('button', { name: 'Otros proyectos' }).click()
-    await expect(page.locator('.fold')).toHaveCSS('opacity', '1')
     const { violations } = await new AxeBuilder({ page }).analyze()
     expect(violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) }))).toEqual([])
   })
