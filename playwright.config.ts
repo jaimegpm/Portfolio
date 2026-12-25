@@ -4,9 +4,9 @@ export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   use: {
-    channel: 'msedge',
+    channel: process.env.BROWSER_CHANNEL ?? 'msedge',
     baseURL: 'http://127.0.0.1:4174/Portfolio/',
-    viewport: { width: 1440, height: 1000 },
+    viewport: { width: 1440, height: 900 },
     locale: 'es-ES',
     reducedMotion: 'reduce',
     trace: 'retain-on-failure',

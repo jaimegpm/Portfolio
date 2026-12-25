@@ -1,0 +1,55 @@
+.social {
+  display: grid;
+  grid-template-columns: 600px 1fr;
+  gap: 38px;
+  align-items: center;
+  width: 1200px;
+  height: 630px;
+  padding: 0 66px 0 70px;
+}
+
+.social h1 {
+  display: grid;
+  font-size: 126px;
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.print {
+  grid-area: 1 / 1;
+  mix-blend-mode: multiply;
+}
+
+.print-ink {
+  z-index: 1;
+  mix-blend-mode: normal;
+}
+
+.print-yellow {
+  color: var(--yellow);
+  translate: -4.5px 3px;
+}
+
+.print-magenta {
+  color: var(--magenta);
+  translate: 4.5px 3px;
+}
+
+.print-cyan {
+  color: var(--cyan);
+  translate: 0 -5px;
+}
+
+.social-role {
+  margin-top: 32px;
+  font-size: 50px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.social-drawing {
+  width: 424px;
+}

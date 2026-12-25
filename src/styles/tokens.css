@@ -1,45 +1,60 @@
-@theme static {
+@custom-variant tall (@media (max-aspect-ratio: 9/10));
+@custom-variant short (@media (max-height: 480px) and (min-aspect-ratio: 9/10));
+
+@theme inline {
   --color-*: initial;
-  --color-bg: #050806;
-  --color-bg-2: #0a100c;
-  --color-fg: #dfe9dc;
-  --color-muted: #86967f;
-  --color-line: #1a241b;
-  --color-line-2: #26362a;
-  --color-accent: #7dff63;
-  --color-accent-ink: #050806;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-cyan: var(--cyan);
+  --color-magenta: var(--magenta);
+  --color-yellow: var(--yellow);
 
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  --font-display: 'Doto', 'JetBrains Mono', monospace;
+  --font-sans: 'League Spartan', 'League Spartan Fallback', sans-serif;
+  --spacing-gutter: var(--gutter);
 
-  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-appear: appear 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  --text-title: clamp(2.4rem, 6vw, 6.4rem);
+  --text-title--line-height: 0.95;
+  --text-title--letter-spacing: -0.055em;
+  --text-title--font-weight: 850;
+
+  --text-heading: clamp(2.5rem, 4.4vw, 4.6rem);
+  --text-heading--line-height: 0.92;
+  --text-heading--letter-spacing: -0.05em;
+  --text-heading--font-weight: 800;
+
+  --text-role: clamp(2rem, 3.5vw, 3.8rem);
+  --text-role--line-height: 0.95;
+  --text-role--letter-spacing: -0.05em;
+  --text-role--font-weight: 800;
+
+  --text-subheading: clamp(1.75rem, 2.7vw, 2.9rem);
+  --text-subheading--line-height: 0.96;
+  --text-subheading--letter-spacing: -0.045em;
+  --text-subheading--font-weight: 800;
+
+  --text-lead: clamp(1.4rem, 2.1vw, 2.2rem);
+  --text-lead--line-height: 1.2;
 }
 
 :root {
-  color-scheme: dark;
-  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect x='4.5' y='4.5' width='3' height='3' fill='%237dff63' fill-opacity='.16'/%3E%3C/svg%3E");
-  --gutter: 20px;
-  --header-h: 60px;
-  --dur-fast: 120ms;
-  --dur: 220ms;
-}
-
-:root[data-theme='light'] {
   color-scheme: light;
-  --color-bg: #f2f3ea;
-  --color-bg-2: #e8eadf;
-  --color-fg: #131a10;
-  --color-muted: #5c6b58;
-  --color-line: #cfd6c8;
-  --color-line-2: #b9c2b1;
-  --color-accent: #1c792b;
-  --color-accent-ink: #f2f3ea;
-  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect x='4.5' y='4.5' width='3' height='3' fill='%231c7a2b' fill-opacity='.2'/%3E%3C/svg%3E");
+  --paper: #f6f4ef;
+  --ink: #17161c;
+  --cyan: #18a0f5;
+  --magenta: #ff3378;
+  --yellow: #ffd23b;
+  --gutter: max(clamp(18px, 5vw, 88px), env(safe-area-inset-left), env(safe-area-inset-right));
 }
 
-@media (min-width: 48rem) {
-  :root {
-    --gutter: 72px;
-    --header-h: 72px;
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #000000;
+  --ink: #ffffff;
+  --cyan: #3366ff;
+  --magenta: #22dd5f;
+  --yellow: #ff5f24;
 }

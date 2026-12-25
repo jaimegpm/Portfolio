@@ -1,118 +1,33 @@
 export type Lang = 'es' | 'en'
 
-export type Text = Record<Lang, string>
-
-export type SectionId = 'experience' | 'projects' | 'stack' | 'contact'
-
-export interface TerminalStep {
-  cmd: string
-  out: string
-}
-
-export interface TerminalCommand extends TerminalStep {
-  target: SectionId
-}
-
-export interface ReadoutRow {
-  key: string
-  value: string
-  note?: string
-}
-
-export interface ExperienceItem {
-  tag: string
-  when: string
-  role: string
-  org: string
-  text?: string
+export interface Entry {
+  title: string
+  text: string
 }
 
 export interface Dictionary {
-  meta: {
-    title: string
-    description: string
+  meta: { title: string; description: string }
+  controls: {
+    language: string
+    theme: Record<'light' | 'dark' | 'system', string>
+    changeTheme: string
+    scrollDown: string
+    backToTop: string
   }
-  nav: {
-    home: string
-    experience: string
-    projects: string
-    stack: string
-    contact: string
-    menu: string
-    switchLanguage: string
-    switchTheme: string
-  }
-  hero: {
-    eyebrow: string
-    session: string
-    prompt: string
-    intro: TerminalStep[]
-    commands: TerminalCommand[]
-    skip: string
-    summary: string
-    readout: ReadoutRow[]
-    cta: string
-    index: string
-    hint: string
-    rev: string
-  }
-  experience: {
-    index: string
-    label: string
-    title: string
-    items: ExperienceItem[]
-  }
-  featured: {
-    index: string
-    label: string
-    title: string
-    tag: string
-    lede: string
+  links: { email: string; cv: string }
+  hero: { role: string; text: string }
+  skills: { title: string; items: Record<'interfaces' | 'backend' | 'lowLevel' | 'agents', Entry> }
+  experience: { title: string; items: (Entry & { label: string })[] }
+  eclipseCode: { text: string; steps: Entry[] }
+  reshade: {
     text: string
-    spec: [string, string][]
-    meta: string[]
-    frame: {
-      summary: string
-      hint: string
-    }
+    modes: Record<'auto' | 'manual', Entry>
+    facts: string
+    source: string
+    demo: string
+    tryIt: string
   }
-  projects: {
-    index: string
-    label: string
-    title: string
-    lede: string
-    access: {
-      private: string
-      public: string
-      demo: string
-    }
-    code: string
-    site: string
-    tos: string
-    othersTitle: string
-    othersLede: string
-  }
-  stack: {
-    index: string
-    label: string
-    title: string
-    layers: {
-      backend: string
-      low: string
-      frontend: string
-      tools: string
-    }
-  }
-  contact: {
-    index: string
-    label: string
-    title: string
-    text: string
-    github: string
-    linkedin: string
-    cv: string
-  }
-  footer: {
-    base: string
-  }
+  privateProjects: { title: string; items: Entry[]; note: string }
+  otherProjects: { title: string; items: (Entry & { url?: string })[] }
+  contact: { title: string; text: string }
 }

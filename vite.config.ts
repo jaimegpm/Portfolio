@@ -4,6 +4,7 @@ import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react-swc'
 import { defineConfig, type Plugin } from 'vite'
+
 function contentSecurityPolicy(): Plugin {
   return {
     name: 'content-security-policy',
@@ -11,8 +12,13 @@ function contentSecurityPolicy(): Plugin {
     transformIndexHtml: {
       order: 'post',
       handler(html) {
-        const inlineScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
-          (match) => `'sha256-${createHash('sha256').update(match[1] ?? '').digest('base64')}'`,
+        // Browsers read every line break as \n, so a page saved on Windows has to be hashed that way too.
+        const source = html.replaceAll('\r\n', '\n')
+        const inlineScripts = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+          (match) =>
+            `'sha256-${createHash('sha256')
+              .update(match[1] ?? '')
+              .digest('base64')}'`,
         )
         const policy = [
           "default-src 'self'",
@@ -24,7 +30,6 @@ function contentSecurityPolicy(): Plugin {
           "object-src 'none'",
           "base-uri 'self'",
           "form-action 'none'",
-          'upgrade-insecure-requests',
         ].join('; ')
         return [
           {
@@ -56,9 +61,6 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), absoluteSocialImage(), contentSecurityPolicy()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
-  },
-  define: {
-    __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 7).replace('-', '.')),
   },
   build: {
     target: 'es2022',

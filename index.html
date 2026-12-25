@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#050806" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f4ef" />
     <title>Jaime García-Page</title>
     <meta
       name="description"
-      content="Desarrollador backend y middleware en Java. C++, ensamblador, reverse engineering y herramientas para agentes de código."
+      content="Desarrollador full stack. Aplicaciones completas, de la interfaz al servidor, y herramientas propias con agentes de IA."
     />
     <link rel="canonical" href="https://jaimegpm.github.io/Portfolio/" />
     <meta property="og:type" content="website" />
@@ -17,32 +17,35 @@
     <meta property="og:title" content="Jaime García-Page" />
     <meta
       property="og:description"
-      content="Desarrollador backend y middleware en Java. C++, ensamblador, reverse engineering y herramientas para agentes de código."
+      content="Desarrollador full stack. Aplicaciones completas, de la interfaz al servidor, y herramientas propias con agentes de IA."
     />
     <meta property="og:url" content="https://jaimegpm.github.io/Portfolio/" />
     <meta property="og:image" content="/src/assets/og.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Jaime García-Page. Backend, middleware y bajo nivel." />
+    <meta property="og:image:alt" content="Jaime García-Page, desarrollador full stack" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/src/assets/fonts/league-spartan.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      (function () {
+      ;(function () {
+        var saved
         try {
-          var light = localStorage.getItem('theme') === 'light';
-          document.documentElement.dataset.theme = light ? 'light' : 'dark';
-          if (light) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f2f3ea');
+          saved = localStorage.getItem('theme')
         } catch (error) {}
-      })();
+        var isSaved = saved === 'light' || saved === 'dark'
+        var isDark = isSaved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
+      })()
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Jaime García-Page, desarrollador full stack. https://github.com/jaimegpm</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

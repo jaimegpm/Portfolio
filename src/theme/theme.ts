@@ -1,46 +1,53 @@
-import { useSyncExternalStore } from 'react'
+import { readStorage, writeStorage } from '@/lib/storage'
+import { createStore } from '@/lib/store'
 
-export type Theme = 'dark' | 'light'
+export type Theme = 'light' | 'dark'
+export type ThemePreference = Theme | 'system'
 
 const STORAGE_KEY = 'theme'
-const THEME_COLOR: Record<Theme, string> = { dark: '#050806', light: '#f2f3ea' }
+const PAPER: Record<Theme, string> = { light: '#f6f4ef', dark: '#000000' }
 
-const listeners = new Set<() => void>()
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
 
-function readTheme(): Theme {
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+function readPreference(): ThemePreference {
+  const saved = readStorage(STORAGE_KEY)
+  return saved === 'light' || saved === 'dark' ? saved : 'system'
 }
 
-function writeTheme(theme: Theme) {
+function systemTheme(): Theme {
+  return systemDark.matches ? 'dark' : 'light'
+}
+
+function resolve(preference: ThemePreference): Theme {
+  return preference === 'system' ? systemTheme() : preference
+}
+
+export const preferenceStore = createStore<ThemePreference>(readPreference())
+export const themeStore = createStore<Theme>(resolve(preferenceStore.get()))
+
+function applyTheme() {
+  const theme = resolve(preferenceStore.get())
   document.documentElement.dataset.theme = theme
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme])
-  try {
-    localStorage.setItem(STORAGE_KEY, theme)
-  } catch {}
-  listeners.forEach((listener) => listener())
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', PAPER[theme])
+  themeStore.set(theme)
 }
 
-function subscribe(listener: () => void) {
-  listeners.add(listener)
-  return () => listeners.delete(listener)
+export function setPreference(preference: ThemePreference) {
+  writeStorage(STORAGE_KEY, preference)
+  preferenceStore.set(preference)
+  applyTheme()
 }
 
-export function useTheme(): Theme {
-  return useSyncExternalStore(subscribe, readTheme, () => 'dark')
+// Starts with the opposite of what is on screen, so the first click always changes something.
+export function nextPreference(preference: ThemePreference): ThemePreference {
+  const opposite: Theme = systemTheme() === 'dark' ? 'light' : 'dark'
+  if (preference === 'system') return opposite
+  return preference === opposite ? systemTheme() : 'system'
 }
 
-export function toggleTheme() {
-  const next: Theme = readTheme() === 'dark' ? 'light' : 'dark'
-  if (!document.startViewTransition) {
-    writeTheme(next)
-    return
-  }
-
-  const transition = document.startViewTransition(() => writeTheme(next))
-  void transition.ready.then(() => {
-    document.documentElement.animate(
-      { clipPath: ['inset(0 0 100% 0)', 'inset(0)'] },
-      { pseudoElement: '::view-transition-new(root)', duration: 600, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' },
-    )
-  }, () => {})
+export function themeOf(preference: ThemePreference): Theme {
+  return resolve(preference)
 }
+
+systemDark.addEventListener('change', applyTheme)
+applyTheme()

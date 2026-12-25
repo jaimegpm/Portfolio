@@ -1,61 +1,24 @@
-import { Terminal } from '@/components/hero/Terminal'
-import { LinkButton } from '@/components/ui/LinkButton'
+import { Drawing } from '@/components/board/Drawing'
+import { Title } from '@/components/board/Title'
+import { ProfileLinks } from '@/components/ui/ProfileLinks'
 import { profile } from '@/data/profile'
-import { useLanguage } from '@/i18n'
+import { useLanguage } from '@/i18n/language'
 
 export function Hero() {
-  const { t, lang } = useLanguage()
+  const { t } = useLanguage()
 
   return (
-    <section
-      id="home"
-      className="relative flex flex-col justify-end overflow-hidden px-[var(--gutter)] pt-16 pb-9 md:min-h-[828px] md:pt-[104px] md:pb-14"
-    >
-      <div aria-hidden="true" className="dots-bg pointer-events-none absolute inset-0" />
-
-      <p className="label relative mb-5 text-muted md:mb-6">{t.hero.eyebrow}</p>
-      <h1 className="display relative flex flex-col text-[clamp(44px,9.4vw,132px)] whitespace-nowrap">
-        <span>{profile.firstName}</span>{' '}
-        <span className="text-accent">{profile.lastName}</span>
-      </h1>
-
-      <div className="relative mt-7 grid gap-7 md:mt-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-end lg:gap-14">
-        <Terminal
-          key={lang}
-          user="jaime@portfolio"
-          prompt={t.hero.prompt}
-          session={t.hero.session}
-          intro={t.hero.intro}
-          commands={t.hero.commands}
-          skipLabel={t.hero.skip}
-          summary={t.hero.summary}
-        />
-
-        <aside className="flex flex-col gap-3.5 border border-line bg-bg p-5 text-[13px] md:p-7">
-          {t.hero.readout.map((row) => (
-            <div key={row.key} className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 md:grid-cols-[104px_minmax(0,1fr)]">
-              <span className="text-muted">{row.key}</span>
-              <span>
-                {row.value}
-                {row.note && <em className="text-accent not-italic"> · {row.note}</em>}
-              </span>
-            </div>
-          ))}
-          <div className="mt-2">
-            <LinkButton href="#projects" primary>
-              {t.hero.cta}
-            </LinkButton>
-          </div>
-        </aside>
+    <section className="grid min-h-svh grid-cols-[6.4fr_5fr] items-center gap-[4vw] px-gutter tall:grid-cols-1 tall:content-center tall:gap-3.5 tall:pt-13 tall:pb-17">
+      <div>
+        <Title text={`${profile.firstName} ${profile.lastName}`} isFirst className="h-[17.5vw] tall:h-[33vw]" />
+        <p className="mt-[0.5em] text-role tall:mt-[0.3em]">{t.hero.role}</p>
+        <p className="mt-3 max-w-[25em]">{t.hero.text}</p>
+        <ProfileLinks names={['email', 'cv', 'github', 'linkedin']} />
       </div>
-
-      <div className="label relative mt-10 flex flex-col gap-2.5 text-muted md:mt-14 md:flex-row md:justify-between">
-        <span className="normal-case">{t.hero.index}</span>
-        <span>{t.hero.hint}</span>
-        <span>
-          {t.hero.rev} {__BUILD_DATE__}
-        </span>
-      </div>
+      <Drawing
+        name="desk"
+        className="w-[min(100%,66svh)] justify-self-center tall:order-first tall:w-[min(76vw,37svh,100svh-28.5rem)]"
+      />
     </section>
   )
 }

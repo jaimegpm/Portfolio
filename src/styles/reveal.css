@@ -1,0 +1,46 @@
+/* The page and the three inks are separate layers while the theme changes. */
+:root {
+  view-transition-name: old-page;
+}
+
+.reveal-ink {
+  display: none;
+}
+
+.is-revealing {
+  view-transition-name: page;
+}
+
+.is-revealing .reveal-ink {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: block;
+}
+
+.reveal-ink-c {
+  background: var(--cyan);
+  view-transition-name: ink-c;
+}
+
+.reveal-ink-m {
+  background: var(--magenta);
+  view-transition-name: ink-m;
+}
+
+.reveal-ink-y {
+  background: var(--yellow);
+  view-transition-name: ink-y;
+}
+
+::view-transition-group(page) {
+  z-index: 1;
+}
+
+::view-transition-group(*),
+::view-transition-image-pair(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}

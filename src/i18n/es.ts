@@ -4,134 +4,126 @@ export const es: Dictionary = {
   meta: {
     title: 'Jaime García-Page',
     description:
-      'Desarrollador backend y middleware en Java. C++, ensamblador, reverse engineering y herramientas para agentes de código.',
+      'Desarrollador full stack. Aplicaciones completas, de la interfaz al servidor, y herramientas propias con agentes de IA.',
   },
-  nav: {
-    home: 'inicio',
-    experience: 'experiencia',
-    projects: 'proyectos',
-    stack: 'stack',
-    contact: 'contacto',
-    menu: 'Menú',
-    switchLanguage: 'Cambiar a inglés',
-    switchTheme: 'Cambiar tema',
+  controls: {
+    language: 'Switch to English',
+    theme: { light: 'Claro', dark: 'Oscuro', system: 'Sistema' },
+    changeTheme: 'Cambiar tema',
+    scrollDown: 'Sigue bajando',
+    backToTop: 'Volver arriba',
   },
+  links: { email: 'Escríbeme', cv: 'CV en PDF' },
   hero: {
-    eyebrow: 'backend · middleware · bajo nivel',
-    session: 'sesión · 80 × 24',
-    prompt: 'jaime@portfolio $',
-    intro: [
-      { cmd: 'quién soy', out: 'Jaime García-Page. Backend y middleware en Java, en Hiberus.' },
-      {
-        cmd: 'qué más hago',
-        out: 'C++, ensamblador y reverse engineering. Herramientas para agentes de código.',
+    role: 'Desarrollador full stack',
+    text: 'Hago aplicaciones enteras, desde lo que se ve en pantalla hasta el servidor. También construyo mis propias herramientas con agentes de IA.',
+  },
+  skills: {
+    title: 'Qué hago',
+    items: {
+      interfaces: {
+        title: 'Interfaces',
+        text: 'Webs y programas de escritorio que se entienden a la primera, en el móvil y en el ordenador. Uso React, TypeScript y WPF.',
       },
-      {
-        cmd: 'proyecto principal',
-        out: 'EclipseCode v0.1.102. Sala de control local para agentes de código.',
+      backend: {
+        title: 'Backend',
+        text: 'Conecto los sistemas de una empresa para que compartan datos sin errores. Sobre todo en Java.',
       },
-    ],
-    commands: [
-      { cmd: 'ver proyectos', out: 'abriendo 0x30 · proyectos', target: 'projects' },
-      { cmd: 'experiencia', out: 'abriendo 0x10 · experiencia', target: 'experience' },
-      { cmd: 'contacto', out: 'abriendo 0x50 · contacto', target: 'contact' },
-    ],
-    skip: 'saltar',
-    summary:
-      'Consola de presentación. Jaime García-Page, backend y middleware en Java en Hiberus. C++, ensamblador y reverse engineering. Proyecto principal: EclipseCode.',
-    readout: [
-      { key: 'rol', value: 'backend / middleware · Java' },
-      { key: 'empresa', value: 'Hiberus', note: 'actual' },
-      { key: 'bajo nivel', value: 'C++ · ensamblador · reverse engineering' },
-      { key: 'proyecto', value: 'EclipseCode v0.1.102' },
-      { key: 'base', value: 'España' },
-    ],
-    cta: 'Ver proyectos',
-    index: '0x00 · inicio',
-    hint: 'pulsa un comando o saltar',
-    rev: 'rev',
+      lowLevel: {
+        title: 'Bajo nivel',
+        text: 'Programas para Windows en C++ y C#, y firmware para tarjetas FPGA. También leo ensamblador.',
+      },
+      agents: {
+        title: 'Agentes de IA',
+        text: 'Pongo a varios agentes a programar a la vez. Reviso lo que hacen antes de darlo por bueno.',
+      },
+    },
   },
   experience: {
-    index: '0x10',
-    label: 'experiencia',
     title: 'Experiencia',
     items: [
+      { label: 'Desde 2025', title: 'Hiberus', text: 'Desarrollo backend y middleware en Java.' },
       {
-        tag: '0x10 · hiberus',
-        when: '2025 · actual',
-        role: 'Backend / Middleware Developer',
-        org: 'Hiberus',
-        text: 'Desarrollo backend y middleware en Java.',
+        label: 'Formación',
+        title: 'Desarrollo de Aplicaciones Web',
+        text: 'Grado superior. Antes, grado medio de Sistemas y Redes.',
+      },
+      { label: 'Idiomas', title: 'Inglés C1', text: 'Español nativo.' },
+    ],
+  },
+  eclipseCode: {
+    text: 'Mi aplicación para programar con varios agentes de IA a la vez.',
+    steps: [
+      {
+        title: 'Todos mis agentes en una ventana',
+        text: 'Claude, Codex y Grok trabajan juntos en mi ordenador. Veo lo que hace cada uno sin cambiar de aplicación.',
       },
       {
-        tag: '0x11 · formación',
-        when: 'formación',
-        role: 'Desarrollo de Aplicaciones Web',
-        org: 'Ciclo formativo de grado superior',
+        title: 'Lo pido una vez',
+        text: 'El encargo se reparte. Cada agente trabaja en su propia copia del proyecto y nadie pisa a nadie.',
+      },
+      {
+        title: 'Hablan entre ellos',
+        text: 'Uno programa, otro revisa y se lo devuelve si algo falla. Yo leo la conversación y entro cuando quiero.',
+      },
+      {
+        title: 'Lo delicado lo decido yo',
+        text: 'Antes de publicar o borrar algo, el agente se para y me pregunta.',
+      },
+      {
+        title: 'Más ligera que las oficiales',
+        text: 'Hecha en Rust y React. Sirve como chat o como terminal, y con ella programo casi todos mis proyectos.',
       },
     ],
   },
-  featured: {
-    index: '0x20',
-    label: 'proyecto principal',
-    title: 'EclipseCode',
-    tag: '0x20 · eclipsecode',
-    lede: 'Sala de control local para varios agentes de código en Windows.',
-    text: 'Un panel permanente recibe una orden en lenguaje natural y lanza agentes de Claude Code, Codex y Grok en una rejilla de terminales. Cada agente es un proceso real en un PTY y cualquier panel se puede tomar y escribir en él.',
-    spec: [
-      ['plataforma', 'Windows · Tauri 2'],
-      ['núcleo', 'Rust: procesos, PTYs, SQLite, git'],
-      ['interfaz', 'React 19'],
-      ['orquestador', 'herramientas y panel propio'],
-      ['modos', 'Code · Agent · Fleet'],
-      ['medidores', 'Claude · Codex · Grok'],
-      ['voz', 'Eclipse Voice, con tu propia clave'],
-      ['red', 'sin telemetría, sin cuentas, sin nube'],
+  reshade: {
+    text: 'Dead by Daylight tiene mapas muy oscuros. ReShade los aclara, pero cambiar de filtro a mano con la partida en marcha es lento. Esta aplicación lo cambia por ti.',
+    modes: {
+      auto: {
+        title: 'Lo hace sola',
+        text: 'Lee el nombre del mapa cuando empieza la partida y pone el filtro que le toca.',
+      },
+      manual: {
+        title: 'O con un atajo',
+        text: 'Escribes un par de letras y salen los mapas ordenados por parecido. Eliges uno y listo.',
+      },
+    },
+    facts: 'Muy ligera y sin tocar los archivos del juego. C#, .NET y Direct3D.',
+    source: 'Ver en GitHub',
+    demo: 'Demostración de ReshadeDBD',
+    tryIt: 'Prueba a escribir',
+  },
+  privateProjects: {
+    title: 'Privado',
+    items: [
+      {
+        title: 'EclipseScripts',
+        text: 'Una aplicación de “ayuda” para el retroceso en el videojuego Rust.',
+      },
+      {
+        title: 'Eclipse Makcu AI',
+        text: 'Otra “ayuda” para Rust. Apuntado asistido por inteligencia artificial, con una placa ESP32 doble.',
+      },
+      {
+        title: 'EclipseDMA',
+        text: 'Firmware para tarjetas DMA con FPGA, diseñado para saltarse anticheats como Easy Anti-Cheat o Vanguard.',
+      },
     ],
-    meta: ['v0.1.102', 'Windows', 'repositorio privado'],
-    frame: {
-      summary:
-        'Maqueta interactiva de EclipseCode. El Orchestrator recibe un encargo, abre seis terminales en tres proyectos con su prompt y los agentes responden. Los botones Agent, Code y Fleet cambian de vista.',
-      hint: 'La maqueta es interactiva: cambia de modo con Agent, Code y Fleet, cierra o maximiza terminales y repite el encargo desde el Orchestrator.',
-    },
+    note: 'De estos tres no cuento más.',
   },
-  projects: {
-    index: '0x30',
-    label: 'proyectos',
-    title: 'Proyectos',
-    lede: 'El ecosistema Eclipse: plataforma, cliente, firmware y herramientas para Windows.',
-    access: {
-      private: 'privado',
-      public: 'público',
-      demo: 'demo',
-    },
-    code: 'código',
-    site: 'web',
-    tos: 'No puedo dar más detalles: va contra los términos de servicio del juego.',
-    othersTitle: 'Otros proyectos',
-    othersLede: 'Trabajos anteriores y más pequeños.',
+  otherProjects: {
+    title: 'Otros proyectos',
+    items: [
+      { title: 'THELABARBER', text: 'Web y reservas para una barbería. Next.js y Supabase.' },
+      { title: 'EclipseOptimizer', text: 'Ajusta Windows para jugar y deshace cada cambio. C++.' },
+      { title: 'EclipseBackup', text: 'Copias cifradas de mis proyectos y ajustes. C# y .NET.' },
+      { title: 'EclipseCord', text: 'Discord nativo para Windows. C++ y Qt.' },
+      {
+        title: 'bus-tool',
+        text: 'Reparte el oro entre jugadores de Lost Ark. React.',
+        url: 'https://jaimegpm.github.io/bus-tool/',
+      },
+    ],
   },
-  stack: {
-    index: '0x40',
-    label: 'stack',
-    title: 'Stack',
-    layers: {
-      backend: 'backend',
-      low: 'bajo nivel',
-      frontend: 'frontend',
-      tools: 'herramientas',
-    },
-  },
-  contact: {
-    index: '0x50',
-    label: 'contacto',
-    title: 'Contacto',
-    text: 'Si quieres hablar de trabajo o de un proyecto, escríbeme.',
-    github: 'GitHub',
-    linkedin: 'LinkedIn',
-    cv: 'CV (pdf)',
-  },
-  footer: {
-    base: 'España',
-  },
+  contact: { title: 'Hablamos', text: 'Si tienes algo que construir, escríbeme.' },
 }

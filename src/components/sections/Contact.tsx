@@ -1,40 +1,25 @@
-import { ArrowIcon } from '@/components/ui/icons'
-import { SectionHead } from '@/components/ui/SectionHead'
+import { Title } from '@/components/board/Title'
+import { Row } from '@/components/layout/Row'
+import { ProfileLinks } from '@/components/ui/ProfileLinks'
 import { profile } from '@/data/profile'
-import { useLanguage } from '@/i18n'
+import { useLanguage } from '@/i18n/language'
 
 export function Contact() {
   const { t } = useLanguage()
-  const links = [
-    { label: t.contact.github, href: profile.github, external: true },
-    { label: t.contact.linkedin, href: profile.linkedin, external: true },
-    { label: t.contact.cv, href: profile.cv, external: false },
-  ]
 
   return (
-    <section id="contact" className="border-t border-line px-[var(--gutter)] py-14 md:py-24">
-      <SectionHead index={t.contact.index} label={t.contact.label} title={t.contact.title} />
-      <div className="reveal">
-        <p className="mt-6 text-[17px] md:text-[20px]">{t.contact.text}</p>
+    <section className="px-gutter pb-[10svh]">
+      <Row drawing="talk">
+        <Title text={t.contact.title} className="h-title" />
+        <p className="mt-3">{t.contact.text}</p>
         <a
           href={`mailto:${profile.email}`}
-          className="mt-8 inline-block border-b-2 border-accent pb-1.5 text-[20px] leading-tight font-medium break-all transition-colors duration-[var(--dur-fast)] hover:text-accent md:mt-9 md:text-[40px]"
+          className="mt-3 inline-block text-[clamp(1rem,3.15vw,3.4rem)] font-extrabold tracking-tighter underline decoration-3 underline-offset-[0.2em] tall:text-[6.2vw]"
         >
           {profile.email}
         </a>
-        <div className="label mt-8 flex flex-wrap gap-5 md:gap-10">
-          {links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="inline-flex items-center gap-2.5 text-muted transition-colors duration-[var(--dur-fast)] hover:text-accent"
-            >
-              {link.label} <ArrowIcon />
-            </a>
-          ))}
-        </div>
-      </div>
+        <ProfileLinks names={['github', 'linkedin', 'cv']} />
+      </Row>
     </section>
   )
 }
